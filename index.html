@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 5-Day Dopamine Reset (Interactive)</title>
+    <!-- Notes: Renamed to index.html for Vercel. Removed @apply usage inside <style> because tailwind CDN in browser does not process @apply. Kept Tailwind CDN for utility classes. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --sage-green: #8FA89B;
+            --charcoal: #2C3E50;
+            --off-white: #F9F9F9;
+            --muted-clay: #D4A59A;
+            --slate-grey: #7F8C8D;
+        }
+        body {
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+        h1, h2, h3, h4, h5, h6, .nav-item, .button {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        /* Replace @apply usage with equivalent rules so the file works when served statically */
+        .nav-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem; /* p-3 */
+            border-radius: 0.5rem; /* rounded-lg */
+            transition: all 0.2s; /* duration-200 */
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--sage-green);
+            color: white;
+            transform: translateX(2px);
+        }
+        .action-box {
+            background-color: #f0f3f1;
+            border-left: 5px solid var(--sage-green);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .action-box h3 {
+            color: var(--sage-green);
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+        .action-box ul {
+            list-style: disc;
+            list-style-position: inside;
+            padding-left: 0.5rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .chart-container { height: 350px; }
+        }
+        .text-charcoal { color: var(--charcoal); }
+        .text-slate-grey { color: var(--slate-grey); }
+        .border-muted-clay { border-top-width: 4px; border-top-style: solid; border-top-color: var(--muted-clay); }
+        .border-sage-green { border-top-width: 4px; border-top-style: solid; border-top-color: var(--sage-green); }
+        .text-muted-clay { color: var(--muted-clay); }
+        .text-sage-green { color: var(--sage-green); }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <nav id="main-nav" class="w-full md:w-64 bg-white md:bg-gray-50 p-4 md:p-6 shadow-lg md:shadow-none sticky top-0 md:h-screen md:overflow-y-auto">
+        <h2 class="text-2xl font-bold mb-6 text-charcoal hidden md:block">The 5-Day Reset</h2>
+        <ul class="flex flex-row md:flex-col space-x-2 md:space-x-0 md:space-y-2 overflow-x-auto pb-2 md:pb-0">
+            <li class="flex-shrink-0"><a href="#" class="nav-item active" data-page="home">Home</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day0">Day 0: Audit</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day1">Day 1: Stillness</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day2">Day 2: Movement</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day3">Day 3: Connection</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day4">Day 4: Focus</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="day5">Day 5: Balance</a></li>
+            <li class="flex-shrink-0"><a href="#" class="nav-item" data-page="conclusion">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main class="flex-1 p-6 md:p-10 lg:p-12 max-w-4xl mx-auto w-full">
+
+        <section id="page-home" class="">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Welcome to the Dopamine Trap</h1>
+            <p class="text-lg text-slate-grey mb-6">This interactive guide helps you reclaim your focus and joy in just 5 days.</p>
+            
+            <p class="mb-4 text-lg leading-relaxed">
+                Ever find yourself mindlessly scrolling, only to realize an hour has vanished? Or you sit down to work, but your brain screams for the instant gratification of checking emails? You’re not lazy. You're caught in the Dopamine Trap – a modern dilemma where our ancient brain wiring clashes with the hyper-stimulating environment we’ve created.
+            </p>
+            <p class="mb-6 text-lg leading-relaxed">
+                Dopamine isn't just a "pleasure molecule"; it's the "more" molecule. It drives motivation and seeking. Today, that system is relentlessly hijacked by notifications, endless content streams, and virtual likes, creating a cycle of craving that leaves us distracted and unfulfilled.
+            </p>
+
+            <div class="action-box">
+                <h3>Signs You Need a Reset</h3>
+                <p class="mb-4">You might need a reset if you experience these red flags:</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Procrastinating on meaningful tasks, even ones you want to do.</li>
+                    <li>Your baseline motivation feels low or "meh."</li>
+                    <li>A constant, low-level craving for a snack, a scroll, or a distraction.</li>
+                    <li>Focusing on a single task for an extended period feels like a Herculean effort.</li>
+                </ul>
+            </div>
+
+            <p class="text-lg leading-relaxed mt-6">
+                The good news: you can reset this system. This 5-day plan is your practical, scannable guide to gently recalibrate your brain. We'll identify triggers, embrace stillness, and rediscover the sustainable joy our hyper-connected world has overshadowed.
+            </p>
+        </section>
+
+        <section id="page-day0" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 0: The Pre-Detox Audit</h1>
+            <p class="text-lg text-slate-grey mb-6">Before we begin, we need to understand your current "dopamine diet."</p>
+
+            <p class="mb-4 text-lg leading-relaxed">
+                Just like a food diary, a dopamine audit illuminates where your time and mental energy are really going. "Cheap dopamine" refers to readily available, low-effort stimuli that provide a quick, fleeting reward.
+            </p>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">Common "Cheap Dopamine" Sources</h2>
+            <p class="mb-6">This chart shows common sources that provide quick, low-effort dopamine hits. The goal of the audit is to identify how much of your time is spent on these activities.</p>
+            
+            <div class="chart-container">
+                <canvas id="cheapDopamineChart"></canvas>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: The Dopamine Diary</h3>
+                <p class="mb-4">For the rest of today, be a curious observer of your behavior. Don't change anything yet. When you engage in a "cheap dopamine" activity or feel the urge, note the following:</p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li><strong>The Activity:</strong> (e.g., "Opened Instagram," "Grabbed a cookie")</li>
+                    <li><strong>The Trigger:</strong> What happened just before? (e.g., "Felt bored in line," "Anxious about a deadline")</li>
+                    <li><strong>How You Felt After:</strong> (e.g., "Still restless, a bit guilty," "Distracted")</li>
+                </ol>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Prepare Your Environment</h3>
+                <p class="mb-4">Make it easier to do the right things and harder to do the distracting ones.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Tech Tweaks:</strong> Turn off ALL non-essential notifications (social, news, shopping). Move distracting apps off your home screen into a folder.</li>
+                    <li><strong>Food Environment:</strong> Move sugary snacks out of sight. Stock up on healthier alternatives.</li>
+                    <li><strong>Physical Space:</strong> Designate a "tech-free zone" or "tech-free time" in your home.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="page-day1" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 1: Embracing Boredom & Silence</h1>
+            <p class="text-lg text-slate-grey mb-6">Today is about stepping away from constant stimuli and allowing yourself to experience boredom.</p>
+            
+            <p class="mb-4 text-lg leading-relaxed">
+                We're conditioned to see boredom as a negative state, something to be avoided. But boredom is a gateway to creativity, self-reflection, and problem-solving. When your mind isn't actively consuming, it has freedom to roam and make new connections. Today, your main goal is to allow for moments of unstructured, unstimulated time.
+            </p>
+
+            <div class="action-box">
+                <h3>Activity: Scheduled "Boredom Blocks"</h3>
+                <p class="mb-4">This is your core practice for Day 1. Schedule at least two (ideally three) "Boredom Blocks" of 15-30 minutes each.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>The Rules:</strong> No screens (phone, TV, computer), no music, no podcasts, no books.</li>
+                    <li><strong>What to do:</strong> Simply sit and be. Look out the window. Let your mind wander. Notice any feelings of restlessness without judgment.</li>
+                    <li><strong>What to expect:</strong> This might feel very uncomfortable at first. This is normal. It’s your brain protesting. Stick with it.</li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">Technique: Urge Surfing</h2>
+            <p class="mb-6">Throughout the day, you'll feel urges to check your phone or grab a snack. Instead of giving in, practice "Urge Surfing." Urges are like waves: they build, peak, and subside if you don't feed them.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-white rounded-lg shadow-md flex flex-col items-center justify-start h-full">
+                    <h4 class="font-bold text-lg text-charcoal mb-2">1. Notice</h4>
+                    <p class="text-sm">Feel the restless urge in your hands or body.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md flex flex-col items-center justify-start h-full">
+                    <h4 class="font-bold text-lg text-charcoal mb-2">2. Acknowledge</h4>
+                    <p class="text-sm">Say to yourself: "Ah, there's the urge to check my phone."</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md flex flex-col items-center justify-start h-full">
+                    <h4 class="font-bold text-lg text-charcoal mb-2">3. Ride the Wave</h4>
+                    <p class="text-sm">Observe the urge curiously. It will pass on its own.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-md flex flex-col items-center justify-start h-full">
+                    <h4 class="font-bold text-lg text-charcoal mb-2">4. Choose</h4>
+                    <p class="text-sm">Let it go and return to your intention.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-day2" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 2: Movement & Nature’s Reset</h1>
+            <p class="text-lg text-slate-grey mb-6">Today we incorporate powerful, natural dopamine regulators: movement and nature.</p>
+            
+            <p class="mb-4 text-lg leading-relaxed">
+                Engaging with these elements taps into
+                ancient reward pathways, promoting well-being in a way that artificial stimuli cannot. Unlike the spike-and-crash of cheap dopamine, their effects are sustained.
+            </p>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">Natural Dopamine Boosters</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <span class="text-5xl" role="img" aria-label="Runner">🏃</span>
+                    <h3 class="font-bold text-xl mt-4 mb-2">Exercise</h3>
+                    <p>Potent dopamine releaser. Improves focus, reduces stress, and boosts serotonin and endorphins.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <span class="text-5xl" role="img" aria-label="Sun">☀️</span>
+                    <h3 class="font-bold text-xl mt-4 mb-2">Sunlight</h3>
+                    <p>Regulates circadian rhythms. Triggers serotonin and dopamine. 10-15 minutes can make a huge difference.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <span class="text-5xl" role="img" aria-label="Wind">💨</span>
+                    <h3 class="font-bold text-xl mt-4 mb-2">Fresh Air</h3>
+                    <p>Increases oxygen flow to the brain. Improves clarity and reduces feelings of sluggishness.</p>
+                </div>
+            </div>
+
+            <div class="action-box">
+                <h3>Activity: The "No-Tech Nature Walk"</h3>
+                <p class="mb-4">This is your primary activity today. Plan for at least a 20-30 minute walk in a park, on a trail, or even a tree-lined street.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Crucial Rule:</strong> Leave your phone at home or turn it completely off. No headphones, no podcasts.</li>
+                    <li><strong>Engage Your Senses:</strong> Notice the sights (shades of green), sounds (birdsong), smells (damp earth), and touch (wind on your skin).</li>
+                    <li><strong>Walk Mindfully:</strong> Walk at a comfortable pace. Feel your feet on the ground. Be present.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Mindful Eating</h3>
+                <p class="mb-4">Try this for at least one meal today. This enhances enjoyment and helps you recognize your body's true hunger and fullness cues.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Eliminate Distractions:</strong> Put away your phone. Turn off the TV.</li>
+                    <li><strong>Take Small Bites:</strong> Chew slowly. Identify all the different flavors.</li>
+                    <li><strong>Put Utensils Down:</strong> This helps you slow down and gives your brain time to register fullness.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="page-day3" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 3: Connection & Contribution</h1>
+            <p class="text-lg text-slate-grey mb-6">Today, we focus on two powerful sources of healthy dopamine: connection and contribution.</p>
+            
+            <p class="mb-4 text-lg leading-relaxed">
+                Humans are social creatures. Meaningful social interactions release dopamine and oxytocin, promoting trust and well-being. This is a stark contrast to the fleeting validation of social media likes, which can leave us feeling more isolated.
+            </p>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">Real Connection vs. Virtual "Likes"</h2>
+            <p class="mb-6">One deep, authentic conversation is far more nourishing than hours of scrolling. This chart illustrates the difference in sustainable fulfillment.</p>
+            
+            <div class="chart-container">
+                <canvas id="connectionChart"></canvas>
+            </div>
+
+            <div class="action-box">
+                <h3>Activity: Reach Out</h3>
+                <p class="mb-4">Intentionally cultivate a meaningful connection with someone in your life today.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Choose Your Method:</strong> A phone call is great. A face-to-face meetup is even better.</li>
+                    <li><strong>Be Present:</strong> Put your phone away. Give the other person your undivided attention.</li>
+                    <li><strong>Listen More:</strong> Ask open-ended questions and show genuine interest.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Small Act of Kindness</h3>
+                <p class="mb-4">Contributing to others triggers a "helper's high." Perform at least one small act of kindness today.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Offer a genuine compliment to a stranger.</li>
+                    <li>Send an encouraging message to a friend.</li>
+                    <li>Hold the door open for someone.</li>
+                    <li>Express gratitude to someone who has helped you.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Engage a Hobby</h3>
+                <p class="mb-4">Dedicate at least 30 minutes to a hobby you find intrinsically rewarding. This is about active creation, not passive consumption.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Play a musical instrument, draw, write, garden, or cook.</li>
+                    <li>Work on a puzzle or build something.</li>
+                    <li>Do it for the joy of it, not for a perfect outcome.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="page-day4" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 4: Mindful Consumption & Deep Work</h1>
+            <p class="text-lg text-slate-grey mb-6">We now shift from reactive consumption to mindful engagement.</p>
+            
+            <p class="mb-4 text-lg leading-relaxed">
+                The goal isn't to eliminate technology, but to use it intentionally. Today also focuses on "deep work" — the ability to focus without distraction on a cognitively demanding task.
+            </p>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">The Single-Tasking Challenge</h2>
+            <p class="mb-6">Our brains are not wired for multitasking. We just switch our attention rapidly, which is inefficient and draining. Today, embrace single-tasking.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-muted-clay">
+                    <h3 class="font-bold text-xl mb-2 text-muted-clay">Multitasking (Context Switching)</h3>
+                    <p class="mb-4">Rapidly switching between tasks creates "attention residue," draining mental energy and reducing quality.</p>
+                    <div class="flex justify-between items-center text-center font-sans">
+                        <span class="p-2 bg-gray-100 rounded">Task A</span>
+                        <span class="text-muted-clay">...switch...</span>
+                        <span class="p-2 bg-gray-100 rounded">Task B</span>
+                        <span class="text-muted-clay">...switch...</span>
+                        <span class="p-2 bg-gray-100 rounded">Email</span>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-sage-green">
+                    <h3 class="font-bold text-xl mb-2 text-sage-green">Single-Tasking (Deep Work)</h3>
+                    <p class="mb-4">Dedicating full attention to one task leads to higher quality work, less stress, and a state of "flow."</p>
+                    <div class="flex justify-between items-center text-center font-sans">
+                        <span class="p-2 bg-green-50 rounded w-full">Task A (Complete)</span>
+                        <span class="mx-2">→</span>
+                        <span class="p-2 bg-green-50 rounded w-full">Task B (Complete)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-box">
+                <h3>Activity: The Single-Tasking Challenge</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Choose a Task:</strong> A work report, folding laundry, or reading a chapter.</li>
+                    <li><strong>Eliminate Distractions:</strong> Phone on silent and out of sight. Close unnecessary tabs.</li>
+                    <li><strong>Focus Exclusively:</strong> For a set period (e.g., 25 minutes), dedicate your full attention to that one task.</li>
+                    <li><strong>Redirect:</strong> When your mind wanders, gently bring it back to the task.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Create a "Distraction-Free Zone"</h3>
+                <p class="mb-4">Designate a physical space where you can engage in deep work or focused hobbies with minimal interruptions.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Minimize clutter. Tidy workspace = tidy mind.</li>
+                    <li>Manage noise (headphones, quiet time).</li>
+                    <li>Communicate to others that you need uninterrupted time.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Practice Savoring</h3>
+                <p class="mb-4">As your dopamine receptors reset, you can find more joy in simple moments. Savoring is the practice of mindfully attending to positive experiences.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>Notice small moments: the taste of your coffee, a ray of sunshine, a kind word.</li>
+                    <li>Stay with the positive experience for a little longer than usual.</li>
+                    <li>Engage your senses: What do you see, hear, smell, taste, feel?</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="page-day5" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">Day 5 & Beyond: Sustainable Balance</h1>
+            <p class="text-lg text-slate-grey mb-6">Day 5 is a transition. Today, we reflect and create a personalized plan to maintain a healthy dopamine balance.</p>
+
+            <p class="mb-4 text-lg leading-relaxed">
+                The true success of this detox lies in integrating these habits into your ongoing lifestyle. This isn't all-or-nothing; it's about making conscious, sustainable choices.
+            </p>
+
+            <div class="action-box">
+                <h3>Action: Dedicated Reflection</h3>
+                <p class="mb-4">Set aside 30 minutes today to reflect on your journey. What did you learn? Journal or simply think through these questions:</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>What was the most challenging part? What was most rewarding?</li>
+                    <li>Which "cheap dopamine" source was hardest to reduce?</li>
+                    <li>What new sources of natural, healthy dopamine did you discover?</li>
+                    <li>How did your perception of boredom change?</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Create Your "Dopamine Menu"</h3>
+                <p class="mb-4">Create a go-to list of fulfilling activities that are not cheap dopamine. When you feel restless or bored, consult your menu.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Movement:</strong> Brisk walking, yoga, cycling, dancing.</li>
+                    <li><strong>Creative:</strong> Journaling, playing guitar, sketching, cooking.</li>
+                    <li><strong>Social:</strong> Calling a friend, playing a board game with family.</li>
+                    <li><strong>Learning:</strong> Reading a non-fiction book, working on a new skill.</li>
+                    <li><strong>Relaxation:</strong> Meditation, deep breathing, taking a warm bath.</li>
+                </ul>
+            </div>
+
+            <div class="action-box">
+                <h3>Action: Set Boundaries with Technology</h3>
+                <p class="mb-4">Technology is part of life. Manage it wisely.</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Digital Sunset:</strong> Put screens away at least one hour before bed.</li>
+                    <li><strong>Screen-Free Zones:</strong> Make the bedroom and dining table tech-free.</li>
+                    <li><strong>Intentional Use:</strong> Before you pick up your phone, have a clear purpose in mind.</li>
+                    <li><strong>Notifications:</strong> Be ruthless. Turn off all non-essential alerts.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="page-conclusion" class="hidden">
+            <h1 class="text-4xl font-bold text-charcoal mb-4">The Joy of an Uncluttered Mind</h1>
+            <p class="text-lg text-slate-grey mb-6">You’ve taken a courageous step to quiet the noise and rediscover simple, profound joys.</p>
+
+            <p class="mb-4 text-lg leading-relaxed">
+                This detox was a catalyst, a reset button to help you reclaim your focus, motivation, and capacity for genuine happiness. The promise isn't a life free from distraction, but a life where you are more in control.
+            </p>
+
+            <h2 class="text-2xl font-bold text-charcoal mt-8 mb-4">Recap of Key Principles</h2>
+            <ul class="list-disc list-inside space-y-3 text-lg">
+                <li><strong>Awareness:</strong> Recognizing your "cheap dopamine" triggers.</li>
+                <li><strong>Stillness:</strong> Embracing boredom to allow your brain to reset.</li>
+                <li><strong>Natural Rewards:</strong> Engaging with movement, nature, and nourishing food.</li>
+                <li><strong>Connection:</strong> Cultivating meaningful human bonds over superficial likes.</li>
+                <li><strong>Deep Work:</strong> Dedicating focused attention to meaningful tasks.</li>
+                <li><strong>Balance:</strong> Integrating these practices into a sustainable lifestyle.</li>
+            </ul>
+
+            <p class="mt-8 text-lg leading-relaxed">
+                An uncluttered mind has space: space to think clearly, feel deeply, create freely, and connect authentically. It’s a mind that can find wonder in the ordinary.
+            </p>
+            <p class="mt-4 text-lg leading-relaxed">
+                The journey doesn't end here. Carry forward the lessons you've learned. Trust in your ability to make conscious choices, and continue to explore the profound joy that comes from living a more intentional, less stimulated life.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.getElementById('main-nav');
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('main > section');
+
+            nav.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = e.target.closest('a');
+                
+                if (!target || !target.dataset.page) return;
+
+                const pageId = target.dataset.page;
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+                target.classList.add('active');
+
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                });
+
+                const activePage = document.getElementById('page-' + pageId);
+                if (activePage) {
+                    activePage.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                }
+            });
+
+            function wrapText(str, len) {
+                if (typeof str !== 'string' || str.length <= len) {
+                    return str;
+                }
+                const parts = [];
+                let currentPart = '';
+                str.split(' ').forEach(word => {
+                    if (currentPart.length + word.length + 1 > len) {
+                        parts.push(currentPart);
+                        currentPart = word;
+                    } else {
+                        currentPart = (currentPart ? currentPart + ' ' : '') + word;
+                    }
+                });
+                parts.push(currentPart);
+                return parts;
+            }
+
+            function initCharts() {
+                const cheapDopamineCtx = document.getElementById('cheapDopamineChart');
+                if (cheapDopamineCtx) {
+                    new Chart(cheapDopamineCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Social Media Scrolling', 'Endless Video Streaming', 'Compulsive News Checking', 'Sugary Snacks & Processed Foods', 'Notifications'],
+                            datasets: [{
+                                label: 'Sources of Cheap Dopamine',
+                                data: [30, 25, 15, 20, 10],
+                                backgroundColor: [
+                                    '#a3b1a9',
+                                    '#8FA89B',
+                                    '#7F8C8D',
+                                    '#D4A59A',
+                                    '#b0c4b1'
+                                ],
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'bottom' },
+                                title: { display: true, text: 'Common "Cheap Dopamine" Sources', font: { family: 'ui-sans-serif', size: 16 } },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.label || '';
+                                            if (label) {
+                                                label += ': ';
+                                            }
+                                            if (context.parsed !== null) {
+                                                label += context.parsed + '% (Example)';
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                const connectionCtx = document.getElementById('connectionChart');
+                if (connectionCtx) {
+                    new Chart(connectionCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Deep Connection', 'Superficial "Likes"'],
+                            datasets: [{
+                                label: 'Sustainable Fulfillment',
+                                data: [90, 15],
+                                backgroundColor: [
+                                    '#8FA89B',
+                                    '#D4A59A'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    max: 100,
+                                    ticks: { callback: function(value) { return value + '%' } }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                title: { display: true, text: 'Source of Fulfillment', font: { family: 'ui-sans-serif', size: 16 } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            initCharts();
+        });
+    </script>
+</body>
+</html>
